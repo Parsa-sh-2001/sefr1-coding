@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>آموزشگاه برنامه‌نویسی 0(1) — یادگیری برنامه‌نویسی از صفر</title>
+  <meta name="description" content="آموزش رایگان مقدماتی پایتون، جاوا، سی‌شارپ، گو و راست. از صفر شروع کن، عقب نمون." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div id="header-mount"></div>
+
+  <main>
+    <section class="hero" style="border-top:none; padding-top:48px;">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow">in_progress.learning</div>
+          <h1 class="headline">برنامه‌نویسی رو از <span class="hl">صفر</span> شروع کن،<br>عقب نمون.</h1>
+          <p class="lede">آموزشگاه ۰(۱) با ساده‌ترین زبان ممکن، پایه‌های برنامه‌نویسی رو به فارسی یادتون می‌ده. پایتون، جاوا، سی‌شارپ، گو و راست — مقدماتیش کاملاً رایگانه.</p>
+          <div class="cta-row">
+            <a href="courses.html" class="btn btn-primary">شروع دوره‌های رایگان ←</a>
+            <a href="https://ble.ir/sefr1coding" target="_blank" rel="noopener" class="btn btn-ghost">عضویت در کانال بله</a>
+          </div>
+        </div>
+
+        <div class="term">
+          <div class="term-head">
+            <div class="traffic"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></div>
+            <span class="path">~/sefr-yek/intro.py</span>
+          </div>
+          <div class="term-body">
+            <p class="term-line"><span class="term-comment"># روز اول، اولین خط کدت</span></p>
+            <p class="term-line"><span class="term-prompt">&gt;&gt;&gt;</span> def شروع_کن():</p>
+            <p class="term-line">&nbsp;&nbsp;&nbsp;&nbsp;print(<span class="term-str">"سلام دنیا!"</span>)</p>
+            <p class="term-line">&nbsp;&nbsp;&nbsp;&nbsp;return <span class="term-str">"از همین‌جا شروع می‌شه"</span></p>
+            <p class="term-line"><span class="term-prompt">&gt;&gt;&gt;</span> شروع_کن()<span class="cursor-blink"></span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="courses">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-tag">available_courses</div>
+          <h2 class="section-title">دوره‌های مقدماتی، کاملاً رایگان</h2>
+          <p class="section-sub">هر دوره رو تا جایی پیش می‌بریم که بتونی فانکشن یا متد خودت رو بنویسی. بعدش اگه خواستی، می‌تونی وارد سطح پیشرفته‌تر بشی.</p>
+        </div>
+
+        <div class="repl-list" id="home-course-list"></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-tag">join_channel</div>
+          <h2 class="section-title">هر روز یک قدم جلوتر</h2>
+          <p class="section-sub">به کانال آموزش برنامه‌نویسی صفر-یک خوش اومدید! اینجا ساده‌ترین راه برنامه‌نویسی رو یاد می‌گیرید. با ما باشید تا کارمون شروع شه، عقب نمونید!</p>
+        </div>
+        <a href="https://ble.ir/sefr1coding" target="_blank" rel="noopener" class="btn btn-primary">@sefr1coding ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <div id="footer-mount"></div>
+
+  <script src="data.js"></script>
+  <script>
+    mountChrome("home", "");
+
+    const list = document.getElementById("home-course-list");
+    list.innerHTML = COURSES.map(c => `
+      <a class="repl-row" href="courses/${c.id}.html">
+        <span class="repl-prompt">&gt;&gt;&gt;</span>
+        <span class="repl-name">${c.name}</span>
+        <span class="repl-desc">${c.short}</span>
+        <span class="repl-level">${c.level} · ${c.duration}</span>
+        <span class="repl-arrow">←</span>
+      </a>
+    `).join("");
+  </script>
+</body>
+</html>

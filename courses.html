@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>دوره‌ها — آموزشگاه برنامه‌نویسی 0(1)</title>
+  <meta name="description" content="دوره‌های مقدماتی رایگان پایتون، جاوا، سی‌شارپ، گو و راست." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div id="header-mount"></div>
+
+  <main>
+    <section style="border-top:none; padding-top:56px; padding-bottom: 30px;">
+      <div class="wrap">
+        <div class="section-tag">all_courses</div>
+        <h2 class="section-title">دوره‌های آموزشگاه</h2>
+        <p class="section-sub">از مقدماتی شروع کن — تا فانکشن یا متد بنویسی، رایگانه. مرحله پیشرفته‌ هر زبان به‌زودی باز می‌شه.</p>
+      </div>
+    </section>
+
+    <section style="border-top:none; padding-top: 0;">
+      <div class="wrap">
+        <div class="course-grid" id="course-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="footer-mount"></div>
+
+  <script src="data.js"></script>
+  <script>
+    mountChrome("courses", "");
+
+    const grid = document.getElementById("course-grid");
+    grid.innerHTML = COURSES.map(c => `
+      <a class="course-card" href="courses/${c.id}.html">
+        <div class="course-card-top">
+          <span class="course-lang">${c.name}</span>
+          <span class="course-idx">${c.order}</span>
+        </div>
+        <p class="course-desc">${c.short}</p>
+        <div class="course-meta">
+          <span class="meta-pill free">${c.level} · رایگان</span>
+          <span class="meta-pill">${c.duration}</span>
+        </div>
+        <div class="tier-block">
+          <span class="tier-label">پیشرفته · به‌زودی</span>
+          <span class="tier-price">${c.advancedPrice} <span class="currency">تومان</span></span>
+        </div>
+        <div class="course-card-cta">مشاهده سرفصل‌ها ←</div>
+      </a>
+    `).join("");
+  </script>
+</body>
+</html>
