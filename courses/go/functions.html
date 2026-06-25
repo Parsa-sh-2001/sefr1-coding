@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>نوشتن فانکشن با func و بازگشت چندمقداری — Go — آموزشگاه 0(1)</title>
+  <meta name="description" content="نوشتن فانکشن با func و بازگشت چندمقداری در دوره Go" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../style.css" />
+</head>
+<body>
+
+  <div id="header-mount"></div>
+
+  <main>
+    <section class="lesson-hero" style="border-top:none;">
+      <div class="wrap">
+        <a class="back-link" href="../go.html">← برگشت به سرفصل Go</a>
+        <div class="lesson-eyebrow" id="lesson-eyebrow"></div>
+        <h1 class="lesson-title" id="lesson-title"></h1>
+        <p class="lesson-explanation" id="lesson-explanation"></p>
+      </div>
+    </section>
+
+    <section style="padding-top:24px;">
+      <div class="wrap">
+        <div class="lesson-code-block">
+          <div class="lesson-code-head">
+            <div class="traffic"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></div>
+            <span class="path" id="lesson-path"></span>
+          </div>
+          <pre class="lesson-code-body" id="lesson-code"></pre>
+        </div>
+
+        <div class="code-note" id="code-note-wrap">
+          <span class="note-ico">#</span>
+          <span id="lesson-codenote"></span>
+        </div>
+
+        <div class="lesson-nav" id="lesson-nav"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="footer-mount"></div>
+
+  <script src="../../data.js"></script>
+  <script>
+    mountChrome(null, "../../");
+
+    const langId = "go";
+    const slug = "functions";
+    const course = COURSES.find(c => c.id === langId);
+    const idx = course.topics.findIndex(t => t.slug === slug);
+    const lesson = course.topics[idx];
+
+    document.getElementById("lesson-eyebrow").textContent = `${course.name} · سرفصل ${idx + 1} از ${course.topics.length}`;
+    document.getElementById("lesson-title").textContent = lesson.title;
+    document.getElementById("lesson-explanation").textContent = lesson.explanation;
+    document.getElementById("lesson-path").textContent = `~/sefr-yek/${langId}/${slug}`;
+    document.getElementById("lesson-code").textContent = lesson.code;
+    document.getElementById("lesson-codenote").textContent = lesson.codeNote;
+
+    const prev = course.topics[idx - 1];
+    const next = course.topics[idx + 1];
+    let navHtml = "";
+    if (prev) {
+      navHtml += `
+        <a class="lesson-nav-btn prev" href="${prev.slug}.html">
+          <span class="nav-label">← قبلی</span>
+          <span class="nav-title">${prev.title}</span>
+        </a>`;
+    } else {
+      navHtml += `<div></div>`;
+    }
+    if (next) {
+      navHtml += `
+        <a class="lesson-nav-btn next" href="${next.slug}.html">
+          <span class="nav-label">بعدی →</span>
+          <span class="nav-title">${next.title}</span>
+        </a>`;
+    } else {
+      navHtml += `
+        <a class="lesson-nav-btn next" href="../${langId}.html">
+          <span class="nav-label">پایان سرفصل رایگان</span>
+          <span class="nav-title">برگشت به صفحه دوره ${course.name} ←</span>
+        </a>`;
+    }
+    document.getElementById("lesson-nav").innerHTML = navHtml;
+  </script>
+</body>
+</html>

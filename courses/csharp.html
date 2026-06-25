@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>C# — آموزشگاه برنامه‌نویسی 0(1)</title>
+  <meta name="description" content="زبان رسمی اکوسیستم مایکروسافت برای ساخت اپلیکیشن و بازی" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+
+  <div id="header-mount"></div>
+
+  <main>
+    <section class="detail-hero" style="border-top:none;">
+      <div class="wrap">
+        <div class="breadcrumb"><a href="../index.html">خانه</a> / <a href="../courses.html">دوره‌ها</a> / C#</div>
+        <div class="detail-title-row">
+          <h1 class="detail-lang">C#</h1>
+          <span class="level-badge">مقدماتی · رایگان</span>
+        </div>
+        <p class="detail-lede">زبان رسمی اکوسیستم مایکروسافت برای ساخت اپلیکیشن و بازی</p>
+        <div class="detail-stats">
+          <div><div class="stat-label">مدت دوره</div><div class="stat-value">۷ هفته</div></div>
+          <div><div class="stat-label">سطح</div><div class="stat-value">مقدماتی</div></div>
+          <div><div class="stat-label">هزینه</div><div class="stat-value" style="color:var(--accent);">رایگان</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section style="padding-top:10px;">
+      <div class="wrap">
+        <div class="section-tag">curriculum</div>
+        <h2 class="section-title">سرفصل دوره مقدماتی</h2>
+        <p class="section-sub">قدم به قدم پیش می‌ریم تا به نوشتن method خودت برسی.</p>
+
+        <div class="code-shell" style="margin-top:28px;">
+          <div class="gutter" id="gutter"></div>
+          <div class="code-content">
+            <ul class="curriculum-list" id="curriculum-list"></ul>
+          </div>
+        </div>
+
+        <div class="advanced-box">
+          <div>
+            <span class="advanced-tag">سطح پیشرفته</span>
+            <h3>ادامه مسیر C# پیشرفته</h3>
+            <p>سرفصل‌های پیشرفته به‌زودی باز می‌شن. فعلاً فقط قیمت نهایی این مرحله رو می‌بینی.</p>
+          </div>
+          <div class="advanced-price">710,000 <small>تومان</small></div>
+        </div>
+
+        <div style="margin-top:46px;">
+          <div class="section-tag">other_languages</div>
+          <div class="other-courses-nav" id="other-courses"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="footer-mount"></div>
+
+  <script src="../data.js"></script>
+  <script>
+    mountChrome(null, "../");
+
+    const current = COURSES.find(c => c.id === "csharp");
+
+    document.getElementById("gutter").innerHTML =
+      current.topics.map((_, i) => `<span>${i + 1}</span>`).join("");
+
+    document.getElementById("curriculum-list").innerHTML =
+      current.topics.map(t => `
+        <li>
+          <a class="curriculum-item" href="${current.id}/${t.slug}.html">
+            <span class="curr-check">✓</span>
+            <span class="curr-text">${t.title}</span>
+            <span class="curr-go">مشاهده ←</span>
+          </a>
+        </li>
+      `).join("");
+
+    document.getElementById("other-courses").innerHTML =
+      COURSES.map(c => `
+        <a class="lang-chip ${c.id === current.id ? "current" : ""}" href="${c.id}.html">${c.name}</a>
+      `).join("");
+  </script>
+</body>
+</html>
